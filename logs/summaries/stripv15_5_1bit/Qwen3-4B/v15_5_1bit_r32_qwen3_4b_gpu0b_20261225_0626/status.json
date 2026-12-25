@@ -29,8 +29,16 @@
   "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
   "progress": {
     "event": "current_student_margin_backward",
-    "options_done": 1040,
+    "options_done": 592,
     "options_total": 2208,
-    "time": "2026-12-25 06:42:08"
-  }
+    "time": "2026-12-25 13:28:48"
+  },
+  "recoveries": [
+    {
+      "time": "20261225_091515",
+      "reason": null,
+      "change": "Resume V15.5 from committed current-student checkpoints with uniform layer counts and fresh importance measurements",
+      "source_fingerprint": "logs/summaries/stripv15_5_1bit/Qwen3-4B/v15_5_1bit_r32_qwen3_4b_gpu0b_20261225_0626/recoveries/20261225_091515/source_fingerprint.json"
+    }
+  ]
 }

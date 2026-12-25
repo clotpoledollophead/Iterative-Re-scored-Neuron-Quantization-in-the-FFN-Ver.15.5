@@ -24,7 +24,7 @@
     "seed": 0,
     "resume": false
   },
-  "status": "evaluating",
+  "status": "complete",
   "models": {
     "piqa/0.2": {
       "task": "piqa",
@@ -1140,7 +1140,7 @@
       "final_kl": 3.922823450042913,
       "importance_refreshes": 32,
       "quality_accepted": false,
-      "status": "evaluating",
+      "status": "complete",
       "datasets": {
         "piqa": {
           "acc": 0.5108813928182807,
@@ -1359,6 +1359,136 @@
           "primary_metric_policy": "Project display choice; native GISP metrics are all retained",
           "gisp_corrections": [],
           "source_harness": "/workspace/S115065538/GISP/modules/eval/lm-evaluation-harness"
+        },
+        "obqa": {
+          "acc": 0.128,
+          "acc_norm": 0.264,
+          "accuracy": 0.128,
+          "primary_metric": "acc",
+          "samples": 500,
+          "margin": -11.930641174316406,
+          "evaluation_seconds": 54.76974906702526,
+          "evaluation_ms_per_example": 109.53949813405052,
+          "evaluation_examples_per_second": 9.129127091455501,
+          "evaluation_batch_size": 4,
+          "registered_model_tensor_bytes": 4021131920,
+          "accelerated_model_tensor_bytes": 4021131920,
+          "cuda_allocated_before_evaluation_bytes": 4075306496,
+          "evaluation_extra_peak_cuda_bytes": 246753280,
+          "peak_cuda_allocated_bytes": 4322059776,
+          "peak_cuda_reserved_bytes": 8820621312,
+          "evaluation_protocol": "stripv14_gisp_zero_shot_siqa_rendered_v1",
+          "request_sha256": "b165a2210a0799130419f2b82e17455835a5049e03929621dff011ab944e1d69",
+          "harness_path": "/workspace/S115065538/GISP/modules/eval/lm-evaluation-harness",
+          "acceleration": {
+            "enabled": false,
+            "w4_backend": "tile_dequant",
+            "split_mlps": 0,
+            "packed_linears": 0,
+            "int8_linears": 0,
+            "svd_projections": 0,
+            "dense_bf16": "PyTorch GEMM",
+            "int8_baseline": "fused packed INT8 dequantization and GEMM"
+          },
+          "resource_measurement_enabled": true,
+          "timing_scope": "HFLM loglikelihood including first-use kernel compilation; concurrent GPU workloads",
+          "dataset_split": "test",
+          "dataset_fingerprint": "f412d851e9522d86",
+          "source_task_yaml": "/workspace/S115065538/GISP/modules/eval/lm-evaluation-harness/lm_eval/tasks/openbookqa/openbookqa.yaml",
+          "source_task_yaml_sha256": "6224b08e7b0f2f54c54d292994f67521213f49b50289be8f22321aa675b8c898",
+          "available_metrics": [
+            "acc",
+            "acc_norm"
+          ],
+          "primary_metric_policy": "Project display choice; native GISP metrics are all retained",
+          "gisp_corrections": [],
+          "source_harness": "/workspace/S115065538/GISP/modules/eval/lm-evaluation-harness"
+        },
+        "siqa": {
+          "acc": 0.3352098259979529,
+          "accuracy": 0.3352098259979529,
+          "primary_metric": "acc",
+          "samples": 1954,
+          "margin": -7.966471195220947,
+          "evaluation_seconds": 321.75889139901847,
+          "evaluation_ms_per_example": 164.66678167810565,
+          "evaluation_examples_per_second": 6.072870252330689,
+          "evaluation_batch_size": 4,
+          "registered_model_tensor_bytes": 4021131920,
+          "accelerated_model_tensor_bytes": 4021131920,
+          "cuda_allocated_before_evaluation_bytes": 4075306496,
+          "evaluation_extra_peak_cuda_bytes": 228518400,
+          "peak_cuda_allocated_bytes": 4303824896,
+          "peak_cuda_reserved_bytes": 8820621312,
+          "evaluation_protocol": "stripv14_gisp_zero_shot_siqa_rendered_v1",
+          "request_sha256": "d67564478b48de0b15d713b68f68775c07097c0ac28a3bbef473f4fcb3de68fa",
+          "harness_path": "/workspace/S115065538/GISP/modules/eval/lm-evaluation-harness",
+          "acceleration": {
+            "enabled": false,
+            "w4_backend": "tile_dequant",
+            "split_mlps": 0,
+            "packed_linears": 0,
+            "int8_linears": 0,
+            "svd_projections": 0,
+            "dense_bf16": "PyTorch GEMM",
+            "int8_baseline": "fused packed INT8 dequantization and GEMM"
+          },
+          "resource_measurement_enabled": true,
+          "timing_scope": "HFLM loglikelihood including first-use kernel compilation; concurrent GPU workloads",
+          "dataset_split": "validation",
+          "dataset_fingerprint": "a74b93e67cb9ff1e",
+          "source_task_yaml": "/workspace/S115065538/GISP/modules/eval/lm-evaluation-harness/lm_eval/tasks/siqa/siqa.yaml",
+          "source_task_yaml_sha256": "52eb1197b6cf6d42e5716e04ef5ed6728e35dd86f2f45f27dbd6284e14b7c38a",
+          "available_metrics": [
+            "acc"
+          ],
+          "primary_metric_policy": "Project display choice; native GISP metrics are all retained",
+          "gisp_corrections": [
+            "Rendered SIQA answerA/B/C instead of literal placeholders"
+          ],
+          "source_harness": "/workspace/S115065538/GISP/modules/eval/lm-evaluation-harness"
+        },
+        "winogrande": {
+          "acc": 0.4980268350434096,
+          "accuracy": 0.4980268350434096,
+          "primary_metric": "acc",
+          "samples": 1267,
+          "margin": -0.017684491351246834,
+          "evaluation_seconds": 112.07490593893453,
+          "evaluation_ms_per_example": 88.45691076474706,
+          "evaluation_examples_per_second": 11.304939222437014,
+          "evaluation_batch_size": 4,
+          "registered_model_tensor_bytes": 4021131920,
+          "accelerated_model_tensor_bytes": 4021131920,
+          "cuda_allocated_before_evaluation_bytes": 4075306496,
+          "evaluation_extra_peak_cuda_bytes": 127931904,
+          "peak_cuda_allocated_bytes": 4203238400,
+          "peak_cuda_reserved_bytes": 8820621312,
+          "evaluation_protocol": "stripv14_gisp_zero_shot_siqa_rendered_v1",
+          "request_sha256": "3dce4e0fa897417e98af80de29a1b22988e04405dd3b7356e20f457c7731132d",
+          "harness_path": "/workspace/S115065538/GISP/modules/eval/lm-evaluation-harness",
+          "acceleration": {
+            "enabled": false,
+            "w4_backend": "tile_dequant",
+            "split_mlps": 0,
+            "packed_linears": 0,
+            "int8_linears": 0,
+            "svd_projections": 0,
+            "dense_bf16": "PyTorch GEMM",
+            "int8_baseline": "fused packed INT8 dequantization and GEMM"
+          },
+          "resource_measurement_enabled": true,
+          "timing_scope": "HFLM loglikelihood including first-use kernel compilation; concurrent GPU workloads",
+          "dataset_split": "validation",
+          "dataset_fingerprint": "d86221ec28ba3c4f",
+          "source_task_yaml": "/workspace/S115065538/GISP/modules/eval/lm-evaluation-harness/lm_eval/tasks/winogrande/default.yaml",
+          "source_task_yaml_sha256": "edd88156c0996dc58d33b55f828c35ff0d2c4a877a1a347524e6015c151ac453",
+          "available_metrics": [
+            "acc"
+          ],
+          "primary_metric_policy": "Project display choice; native GISP metrics are all retained",
+          "gisp_corrections": [],
+          "source_harness": "/workspace/S115065538/GISP/modules/eval/lm-evaluation-harness"
         }
       },
       "checkpoint_reload_verified": true,
@@ -1377,7 +1507,7 @@
     "event": "evaluate_task",
     "calibration_task": "piqa",
     "saving": 0.5,
-    "evaluation_task": "obqa",
-    "time": "2026-12-25 08:50:26"
+    "evaluation_task": "winogrande",
+    "time": "2026-12-25 08:56:49"
   }
 }
