@@ -26,7 +26,7 @@ PIQA & 0.2 & 0.20 & 0.400 & 0.428 & 0.732 & 0.713 & 0.812 & 0.454 & 0.600 & 0.28
 SIQA & 0.2 & 0.20 & 0.331 & 0.353 & 0.617 & 0.592 & 0.817 & 0.433 & 0.570 & 0.228 & 0.332 & 0.688 & 0.698 & \textbf{0.473} & 0.631 & 0.527 & 0.558 & 0.35 \\
  & 0.3 & 0.30 & 0.244 & 0.274 & 0.473 & 0.431 & 0.694 & 0.344 & 0.420 & 0.152 & 0.284 & 0.628 & 0.628 & \textbf{0.429} & 0.565 & 0.441 & 0.466 & 0.68 \\
 Wino. & 0.2 & 0.20 & 0.342 & 0.372 & 0.635 & 0.586 & 0.812 & 0.459 & 0.604 & 0.254 & 0.352 & 0.711 & 0.721 & 0.430 & \textbf{0.632} & 0.534 & 0.564 & 0.43 \\
- & 0.3 & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+ & 0.3 & 0.30 & 0.265 & 0.276 & 0.468 & 0.428 & 0.605 & 0.380 & 0.485 & 0.206 & 0.292 & 0.657 & 0.665 & 0.398 & \textbf{0.595} & 0.447 & 0.468 & 0.50 \\
 \midrule
 GISP pruning & 0.2 & 0.00 & 0.396 & 0.425 & 0.693 & 0.672 & 0.825 & 0.406 & 0.539 & 0.230 & 0.330 & 0.688 & 0.681 & 0.444 & 0.627 & 0.538 & 0.568 & -- \\
  & 0.3 & 0.00 & 0.311 & 0.330 & 0.566 & 0.525 & 0.748 & 0.331 & 0.433 & 0.188 & 0.300 & 0.631 & 0.632 & 0.394 & 0.598 & 0.471 & 0.495 & -- \\
@@ -35,7 +35,7 @@ GISP 2-bit & 0.2 & 0.15 & 0.369 & 0.409 & 0.642 & 0.606 & 0.747 & 0.359 & 0.455 
  & 0.3 & 0.23 & 0.335 & 0.362 & 0.591 & 0.558 & 0.737 & 0.345 & 0.428 & 0.202 & 0.298 & 0.660 & 0.669 & 0.392 & 0.549 & 0.476 & 0.499 & -- \\
 \bottomrule
 \end{tabular}
-\caption{Qwen3-4B, zero-shot accuracy (\texttt{acc}, and \texttt{acc\_norm} where available) on eight tasks, targets 0.2 and 0.3 with one evaluation protocol. Bold: the calibration task itself. acc / norm: plain and length-normalised accuracy, both reported where the task has both. Mean acc: 8-task mean of acc; Mean norm: the same with norm in place of acc where the task has it. KL: final teacher-choice KL on the calibration task. Saved: whole-model stored bytes saved. GISP calibrates once on a 7-task mix; GISP pruning only zeroes weights (bytes unchanged); GISP 2-bit stores the selected decoder weights in INT2; its target is the selected decoder fraction. BF16: the unmodified model under the same protocol. -- = not available or still running. (15 of 16 STRIP v15.5 models finished.)}
+\caption{Qwen3-4B, zero-shot accuracy (\texttt{acc}, and \texttt{acc\_norm} where available) on eight tasks, targets 0.2 and 0.3 with one evaluation protocol. Bold: the calibration task itself. acc / norm: plain and length-normalised accuracy, both reported where the task has both. Mean acc: 8-task mean of acc; Mean norm: the same with norm in place of acc where the task has it. KL: final teacher-choice KL on the calibration task. Saved: whole-model stored bytes saved. GISP calibrates once on a 7-task mix; GISP pruning only zeroes weights (bytes unchanged); GISP 2-bit stores the selected decoder weights in INT2; its target is the selected decoder fraction. BF16: the unmodified model under the same protocol. -- = not available or still running. (16 of 16 STRIP v15.5 models finished.)}
 \label{tab:v155_results_1}
 \end{table*}
 
