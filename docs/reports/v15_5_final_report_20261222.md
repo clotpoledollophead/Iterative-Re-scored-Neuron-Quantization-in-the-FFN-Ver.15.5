@@ -1,6 +1,6 @@
 # Iterative Re-scored Neuron Quantization (STRIP v15.5) on Qwen3-4B
 
-Blank cells (—) are experiments still running. Results as of 2026-12-24, 19 of 32 models finished.
+All 32 models finished (2026-12-25).
 
 ## 1. Introduction
 
@@ -28,7 +28,7 @@ Each model is calibrated on 64k tokens from one task, at savings of 0.2, 0.3, 0.
 
 ## 3. Results
 
-An audit of every round of every finished model found no deviation from the specification.
+An audit of every round of all 32 models found no deviation from the specification.
 
 **Table 1.** Accuracy of the model calibrated on ARC-C, evaluated on all 8 tasks, and final KL to the original model's answers. The BF16 row is the unmodified model under the same evaluation.
 
@@ -44,12 +44,12 @@ An audit of every round of every finished model found no deviation from the spec
 
 | Saving | ARC-C | ARC-E | BoolQ | HellaSwag | OBQA | PIQA | SIQA | WinoGrande |
 |---|---|---|---|---|---|---|---|---|
-| 0.2 | 0.461 | 0.761 | 0.800 | 0.470 | 0.288 | — | 0.473 | 0.632 |
-| 0.3 | 0.409 | 0.702 | 0.609 | — | 0.250 | — | 0.429 | — |
-| 0.4 | 0.182 | 0.279 | 0.515 | — | — | — | 0.342 | — |
-| 0.5 | 0.206 | 0.248 | 0.378 | — | — | — | — | — |
+| 0.2 | 0.461 | 0.761 | 0.800 | 0.470 | 0.288 | 0.736 | 0.473 | 0.632 |
+| 0.3 | 0.409 | 0.702 | 0.609 | 0.399 | 0.250 | 0.695 | 0.429 | 0.595 |
+| 0.4 | 0.182 | 0.279 | 0.515 | 0.261 | 0.120 | 0.551 | 0.342 | 0.505 |
+| 0.5 | 0.206 | 0.248 | 0.378 | 0.260 | 0.132 | 0.511 | 0.337 | 0.500 |
 
-**Table 3.** All finished models at 20% saving: rows are calibration tasks, columns are evaluation tasks. Below them, the BF16 model and the two GISP baselines on the same Qwen3-4B and evaluation; GISP calibrates once on a 7-task mix, and its 20% target is a decoder-parameter fraction, so it saves fewer bytes (pruning only zeroes weights).
+**Table 3.** All models at 20% saving: rows are calibration tasks, columns are evaluation tasks. Below them, the BF16 model and the two GISP baselines on the same Qwen3-4B and evaluation; GISP calibrates once on a 7-task mix, and its 20% target is a decoder-parameter fraction, so it saves fewer bytes (pruning only zeroes weights).
 
 | Calibrated on | ARC-C | ARC-E | BoolQ | HellaSwag | OBQA | PIQA | SIQA | WinoGrande | Mean | KL |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -67,11 +67,11 @@ An audit of every round of every finished model found no deviation from the spec
 
 At 20% saving, 33% of MLP neurons are 1-bit and every model remains usable. Calibrating on a task usually helps that task: HellaSwag, OBQA, PIQA, SIQA and WinoGrande all score higher on their own calibration than under ARC-C calibration (SIQA 0.473 against 0.426), while ARC-E and BoolQ are unchanged. The cost elsewhere depends strongly on the calibration set. BoolQ calibration drops OBQA to 0.184 and averages 0.50 over the 8 tasks, against 0.55–0.56 for ARC-C, ARC-E, OBQA and PIQA. The 1-bit sets differ accordingly: ARC-C and ARC-E share most of theirs (Jaccard 0.71), HellaSwag and WinoGrande 0.56, and BoolQ only 0.26–0.32 with the others.
 
-Every calibration task collapses beyond 30% saving. ARC-C, ARC-E and SIQA collapse at 40%, BoolQ already at 30%, and every finished 50% model is at chance, with several tasks below chance. An independent earlier run shows the same break point for ARC-C. The KL to the original model does not reliably warn of the collapse. For ARC-E at 40% it stays below 0.7 for 25 rounds and then climbs to 9.2. But BoolQ at 30% ends at only 0.52 while the transfer tasks are at chance, because KL is measured only on the calibration task's own answer options.
+Every calibration task collapses beyond 30% saving. At 30% the 8-task means are still 0.44–0.50, except BoolQ calibration at 0.39; at 40% all eight models fall to 0.33–0.34, and every 50% model is at chance, with several tasks below chance. An independent earlier run shows the same break point for ARC-C. The KL to the original model does not reliably warn of the collapse. For ARC-E at 40% it stays below 0.7 for 25 rounds and then climbs to 9.2. But BoolQ at 30% ends at only 0.52 while the transfer tasks are at chance, and WinoGrande stays at 0.53 and 0.61 at 40% and 50% although every task is at chance, because KL is measured only on the calibration task's own answer options.
 
 The GISP baselines degrade gradually instead. Their 8-task means fall from 0.54 to 0.37 (pruning, which saves no bytes) and from 0.50 to 0.39 (2-bit, saving 15% to 38% of bytes). At 20% saving, the better-calibrated STRIP models match or beat both (0.55–0.56 for ARC-C, ARC-E, OBQA and PIQA calibration) while saving more bytes than GISP 2-bit. From 40% on, STRIP falls to about 0.33, below GISP 2-bit at 0.43 with 31% saved. Against the BF16 model (8-task mean 0.612), 20% saving with ARC-C calibration costs 0.05 in mean accuracy: 0.04 on ARC-C and ARC-E, 0.05 on BoolQ, 0.02 on OBQA and 0.08 on SIQA.
 
-The answer-gradient term turns out to be inert. Projecting the error onto a single direction captures about 1/H of its energy (measured D/B median 3.96×10⁻⁴, against 1/2560 = 3.9×10⁻⁴), so with μ = 1 it contributes about 0.002% of the score. Removing it leaves the selected set unchanged in every sampled round. In practice the score is B + λH·S, with the SVD term making up about 80% of it.
+The answer-gradient term turns out to be inert. Projecting the error onto a single direction captures about 1/H of its energy (measured D/B median 3.89×10⁻⁴, against 1/2560 = 3.91×10⁻⁴), so with μ = 1 it contributes a median 0.012% of the score. Replaying all 1,079 saved rounds without it leaves 99.96% of the 1-bit selections unchanged (2,698 of 6,357,060 neurons, at most 10 per round). In practice the score is B + λH·S, with the SVD term making up about 80% of it.
 
 Re-scoring clearly changes the selection: by round 25, the neurons added in a round overlap only about 0.1 (Jaccard) with what the round-1 ranking would choose. Yet at 20% saving a one-shot control reaches similar accuracy (ARC-C 0.446). Figure 1 shows what changes at the break point. Below it, the final-round ranking still explains the selection: only 1.5–3.5% of neurons ranked beyond k are 1-bit. At 40% it no longer does (37.5% for ARC-C, 38.1% for ARC-E), mostly in layers 5–33.
 
@@ -83,4 +83,4 @@ Re-scoring clearly changes the selection: by round 25, the neurons added in a ro
 
 IRNQ works as specified and preserves a usable model at 20% whole-model saving, but every calibration task breaks between 30% and 40%. Re-scoring every round changes which neurons are chosen, but so far without a clear accuracy gain over one-shot selection, and the answer-gradient term has no effect at the chosen weight. The calibration task matters more than expected: it decides which abilities survive, not only how well the calibration task itself does.
 
-The next steps follow from this. First, we will finish the remaining models and measure a one-shot baseline. Second, we will rerun with μ ≈ H so that the answer gradient actually counts. Third, the recomputed scores should also set each layer's budget, since stability differs sharply across layers, and the method should be able to undo stale choices. Finally, the schedule should slow or stop on a held-out multi-task check rather than the calibration KL, which missed the BoolQ collapse.
+The next steps follow from this. First, we will measure a full one-shot baseline. Second, we will rerun with μ ≈ H so that the answer gradient actually counts. Third, the recomputed scores should also set each layer's budget, since stability differs sharply across layers, and the method should be able to undo stale choices. Finally, the schedule should slow or stop on a held-out multi-task check rather than the calibration KL, which missed the BoolQ collapse.
