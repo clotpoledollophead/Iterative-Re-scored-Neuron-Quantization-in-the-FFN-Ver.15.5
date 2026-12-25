@@ -1,0 +1,36 @@
+{
+  "version": "V15.5",
+  "recorded_at": "2026-12-20T17:39:47.974146+00:00",
+  "scope": "Implementation verification only; no pretrained accuracy campaign launched",
+  "allocation": "Identical selected neuron counts in every equal-width layer; nested within-layer selections",
+  "importance": "Recomputed from the actual current packed student every round; original V15.1 score formula retained",
+  "soft_bounds": false,
+  "unittest_command": "RUN_V155_CUDA_TEST=1 CUDA_VISIBLE_DEVICES=0 /workspace/P78123011/miniconda3/envs/py31014/bin/python -m unittest tests.test_stripv15_5 -v",
+  "unittest_result": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 2.078
+  },
+  "checks": [
+    "CPU packed input derivative, unchanged forward and exception cleanup",
+    "CUDA packed input derivative and unchanged buffers",
+    "CUDA whole-current-student gradients refresh after actual quantization",
+    "Exact original-state V15.1 gradient, relevance and score agreement; changed scores after quantization",
+    "Uniform layer counts independent of cross-layer score scales; nested masks",
+    "Two-round packed compression, preserved non-MLP tensors, exact bytes, interruption recovery and native-buffer checkpoint equivalence"
+  ],
+  "compiled_python_files": [
+    "run_stripv15_5.py",
+    "methods/stripv15_5/__init__.py",
+    "methods/stripv15_5/autograd.py",
+    "methods/stripv15_5/data.py",
+    "methods/stripv15_5/plotting.py",
+    "methods/stripv15_5/runtime.py",
+    "methods/stripv15_5/scoring.py",
+    "tests/test_stripv15_5.py",
+    "scripts/plot_mlp_neuron_allocation.py"
+  ],
+  "single_line_display_formulas": 11,
+  "pretrained_accuracy_measured": false
+}

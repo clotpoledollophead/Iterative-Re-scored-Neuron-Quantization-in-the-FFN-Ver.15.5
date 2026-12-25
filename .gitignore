@@ -1,0 +1,10 @@
+# large artifacts (checkpoints, per-round tensors)
+outputs/
+npz_artifacts/
+*.pt
+*.safetensors
+# raw run logs and audit dumps
+logs/audit/
+logs/stripv15_5/
+__pycache__/
+*.pyc

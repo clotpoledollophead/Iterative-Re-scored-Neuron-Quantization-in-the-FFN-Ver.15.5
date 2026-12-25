@@ -1,0 +1,33 @@
+{
+  "run": "v15_5_1bit_qwen3_4b_gpu0_20261221_014552",
+  "session": "stripv15_5_1bit_qwen3_4b_gpu0",
+  "physical_gpu": 0,
+  "started_at": "2026-12-21T01:45:52.967124+08:00",
+  "command": [
+    "bash",
+    "cmd/stripv15_5_reasoning/run_1bit.sh",
+    "--run",
+    "v15_5_1bit_qwen3_4b_gpu0_20261221_014552",
+    "--tasks",
+    "arcc",
+    "arce",
+    "boolq",
+    "hellaswag",
+    "obqa",
+    "piqa",
+    "siqa",
+    "winogrande",
+    "--savings",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "--rounds",
+    "32"
+  ],
+  "log": "/workspace/P78123011/STRIP_2026/logs/launches/stripv15_5_1bit/v15_5_1bit_qwen3_4b_gpu0_20261221_014552.log",
+  "report": "/workspace/P78123011/STRIP_2026/docs/reports/v15_5_1bit_qwen3_4b_gpu0_20261221_014552.md",
+  "stopped_run": "v15_4_softbounds_1bit_qwen3_4b_gpu0_20261221_004913",
+  "stopped_pid": 1304029,
+  "method": "Uniform layer counts; fresh current-model importance every round; no soft bounds"
+}

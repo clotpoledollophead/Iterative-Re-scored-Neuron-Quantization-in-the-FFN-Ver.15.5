@@ -1,0 +1,4 @@
+{"target": "siqa/0.2", "path": "outputs/stripv15_5_1bit/Qwen3-4B/siqa/save_0.2/v15_5_1bit_r32_qwen3_4b_gpu3_20261223_1734_siqa_save_0.2/model.pt", "bytes": 6434845239, "time": "2026-12-23 21:51:36"}
+{"target": "siqa/0.3", "path": "outputs/stripv15_5_1bit/Qwen3-4B/siqa/save_0.3/v15_5_1bit_r32_qwen3_4b_gpu3_20261223_1734_siqa_save_0.3/model.pt", "bytes": 5630172507, "time": "2026-12-24 02:24:36"}
+{"target": "siqa/0.4", "path": "outputs/stripv15_5_1bit/Qwen3-4B/siqa/save_0.4/v15_5_1bit_r32_qwen3_4b_gpu3_20261223_1734_siqa_save_0.4/model.pt", "bytes": 4826016007, "time": "2026-12-24 07:58:31"}
+{"target": "siqa/0.5", "path": "outputs/stripv15_5_1bit/Qwen3-4B/siqa/save_0.5/v15_5_1bit_r32_qwen3_4b_gpu3_20261223_1734_siqa_save_0.5/model.pt", "bytes": 4021344679, "time": "2026-12-24 13:32:18"}

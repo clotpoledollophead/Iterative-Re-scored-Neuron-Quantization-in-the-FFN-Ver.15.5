@@ -1,0 +1,2 @@
+{"target": "obqa/0.2", "path": "outputs/stripv15_5_1bit/Qwen3-4B/obqa/save_0.2/v15_5_1bit_r32_qwen3_4b_gpu2_20261223_1734_obqa_save_0.2/model.pt", "bytes": 6434845239, "time": "2026-12-24 00:53:28"}
+{"target": "obqa/0.3", "path": "outputs/stripv15_5_1bit/Qwen3-4B/obqa/save_0.3/v15_5_1bit_r32_qwen3_4b_gpu2_20261223_1734_obqa_save_0.3/model.pt", "bytes": 5630172507, "time": "2026-12-24 08:28:45"}

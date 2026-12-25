@@ -1,0 +1,36 @@
+{
+  "version": "stripv15.5",
+  "algorithm": "mlp_currentstate_iterative_deu_int1_uniform_layers_v1",
+  "bits": 1,
+  "model": "Qwen/Qwen3-4B",
+  "run": "v15_5_1bit_r32_qwen3_4b_gpu1c_20261225_0626",
+  "config": {
+    "run": "v15_5_1bit_r32_qwen3_4b_gpu1c_20261225_0626",
+    "tasks": [
+      "winogrande"
+    ],
+    "savings": [
+      0.5
+    ],
+    "tokens_per_task": 64000,
+    "selection_options": 64,
+    "rank": 128,
+    "batch": 4,
+    "bits": 1,
+    "rounds": 32,
+    "seed": 0,
+    "resume": false
+  },
+  "status": "compressing",
+  "models": {},
+  "scope": "Main method, single calibration seed; cross-task evaluation included; research ablations are separate runs",
+  "task": "winogrande",
+  "saving": 0.5,
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "progress": {
+    "event": "current_student_margin_backward",
+    "options_done": 528,
+    "options_total": 2208,
+    "time": "2026-12-25 06:42:07"
+  }
+}
