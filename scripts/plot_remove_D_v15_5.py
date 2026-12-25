@@ -17,20 +17,21 @@ plt.rcParams.update({'font.size':15,'axes.spines.top':False,'axes.spines.right':
 INK='#222';BLUE='#338ced';ORANGE='#f47230'
 
 hist=np.array(R['hist_log10_D_over_B']);bins=np.array(R['hist_bins'])
-c=(bins[:-1]+bins[1:])/2;dens=hist/hist.sum()/(bins[1]-bins[0])
-keep=(c>-7)&(c<-1)
+e=10**bins;w=np.diff(e);dens=hist/hist.sum()/w          # log-spaced bins -> density on a linear axis
+XMAX=1.5e-3;keep=e[:-1]<XMAX
 fig,ax=plt.subplots(figsize=(10,5.6))
-ax.fill_between(c[keep],dens[keep],color=BLUE,alpha=0.85,lw=0,step='mid')
-lh=np.log10(R['one_over_H'])
-ax.axvline(lh,color=ORANGE,lw=2.2,ls='--')
-ax.text(lh+0.08,dens.max()*0.97,'1/H = 1/2560',color=ORANGE,fontsize=15,va='top')
-ax.set_xticks(range(-7,0));ax.set_xticklabels([f'$10^{{{k}}}$' for k in range(-7,0)])
+ax.stairs(dens[keep],e[:len(dens[keep])+1],fill=True,color=BLUE,alpha=0.85,lw=0)
+h=R['one_over_H']
+ax.axvline(h,color=ORANGE,lw=2.2,ls='--')
+ax.text(h+2e-5,dens.max()*0.97,'1/H = 1/2560',color=ORANGE,fontsize=15,va='top')
+ax.set_xlim(0,XMAX);ax.set_xticks(np.arange(0,XMAX+1e-9,2.5e-4))
+ax.set_xticklabels([f'{v*1e4:g}' for v in np.arange(0,XMAX+1e-9,2.5e-4)])
 ax.set_yticks([]);ax.spines['left'].set_visible(False)
-ax.set_xlabel('D / B per neuron   (gradient-direction error ÷ total output error)',color=INK)
+ax.set_xlabel('D / B per neuron  (in units of $10^{-4}$)   gradient-direction error ÷ total output error',color=INK)
 unchanged=1-R['changed_total']/R['added_total']
-ax.text(0.02,0.95,f'Without D, {unchanged:.2%} of\n1-bit selections are unchanged',transform=ax.transAxes,
+ax.text(0.55,0.95,f'Without D, {unchanged:.2%} of\n1-bit selections are unchanged',transform=ax.transAxes,
         fontsize=17,fontweight='bold',color=INK,va='top')
-ax.text(0.02,0.74,f'{R["changed_total"]:,} of {R["added_total"]:,} neurons\n{R["rounds"]:,} rounds, {R["models"]} runs\n'
+ax.text(0.55,0.74,f'{R["changed_total"]:,} of {R["added_total"]:,} neurons\n{R["rounds"]:,} rounds, {R["models"]} runs\n'
         f'D = {R["D_share_of_score_median"]:.3%} of the score (median)',transform=ax.transAxes,fontsize=13.5,color='#555',va='top',linespacing=1.4)
 fig.suptitle('The gradient-direction error D holds only ~1/H of the error energy',x=0.012,ha='left',fontsize=19,fontweight='bold',color=INK)
 fig.tight_layout(rect=(0,0,1,0.95))
