@@ -84,3 +84,43 @@ Re-scoring clearly changes the selection: by round 25, the neurons added in a ro
 IRNQ works as specified and preserves a usable model at 20% whole-model saving, but every calibration task breaks between 30% and 40%. Re-scoring every round changes which neurons are chosen, but so far without a clear accuracy gain over one-shot selection, and the answer-gradient term has no effect at the chosen weight. The calibration task matters more than expected: it decides which abilities survive, not only how well the calibration task itself does.
 
 The next steps follow from this. First, we will measure a full one-shot baseline. Second, we will rerun with μ ≈ H so that the answer gradient actually counts. Third, the recomputed scores should also set each layer's budget, since stability differs sharply across layers, and the method should be able to undo stale choices. Finally, the schedule should slow or stop on a held-out multi-task check rather than the calibration KL, which missed the BoolQ collapse.
+
+## Appendix. Full results
+
+**Table A1.** Zero-shot accuracy (`acc`) of all 32 models: rows are calibration task and saving, columns are evaluation tasks; bold marks the calibration task. KL is the final KL to the original model on the calibration task. Results with `acc_norm` are in `figures/v15_5_results_table.png`.
+
+| Saving | Calibrated on | ARC-C | ARC-E | BoolQ | HellaSwag | OBQA | PIQA | SIQA | WinoGrande | Mean | KL |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0.2 | ARC-C | **0.461** | 0.766 | 0.798 | 0.421 | 0.276 | 0.713 | 0.426 | 0.611 | 0.559 | 1.00 |
+| 0.2 | ARC-E | 0.445 | **0.761** | 0.796 | 0.412 | 0.280 | 0.710 | 0.421 | 0.596 | 0.553 | 0.39 |
+| 0.2 | BoolQ | 0.342 | 0.646 | **0.800** | 0.373 | 0.184 | 0.661 | 0.417 | 0.586 | 0.501 | 0.28 |
+| 0.2 | HellaSwag | 0.324 | 0.638 | 0.788 | **0.470** | 0.232 | 0.729 | 0.432 | 0.630 | 0.530 | 0.99 |
+| 0.2 | OBQA | 0.391 | 0.723 | 0.806 | 0.441 | **0.288** | 0.719 | 0.434 | 0.627 | 0.554 | 0.36 |
+| 0.2 | PIQA | 0.400 | 0.732 | 0.812 | 0.454 | 0.286 | **0.736** | 0.446 | 0.601 | 0.558 | 0.22 |
+| 0.2 | SIQA | 0.331 | 0.617 | 0.817 | 0.433 | 0.228 | 0.688 | **0.473** | 0.631 | 0.527 | 0.35 |
+| 0.2 | WinoGrande | 0.342 | 0.635 | 0.812 | 0.459 | 0.254 | 0.711 | 0.430 | **0.632** | 0.534 | 0.43 |
+| 0.3 | ARC-C | **0.409** | 0.706 | 0.710 | 0.340 | 0.238 | 0.664 | 0.371 | 0.554 | 0.499 | 1.41 |
+| 0.3 | ARC-E | 0.392 | **0.702** | 0.690 | 0.328 | 0.236 | 0.651 | 0.360 | 0.545 | 0.488 | 0.60 |
+| 0.3 | BoolQ | 0.206 | 0.418 | **0.609** | 0.275 | 0.138 | 0.567 | 0.350 | 0.521 | 0.386 | 0.52 |
+| 0.3 | HellaSwag | 0.259 | 0.504 | 0.716 | **0.399** | 0.222 | 0.678 | 0.395 | 0.588 | 0.470 | 6.86 |
+| 0.3 | OBQA | 0.334 | 0.628 | 0.695 | 0.354 | **0.250** | 0.651 | 0.375 | 0.561 | 0.481 | 0.63 |
+| 0.3 | PIQA | 0.289 | 0.590 | 0.680 | 0.376 | 0.220 | **0.695** | 0.376 | 0.552 | 0.472 | 0.68 |
+| 0.3 | SIQA | 0.244 | 0.473 | 0.694 | 0.344 | 0.152 | 0.628 | **0.429** | 0.565 | 0.441 | 0.68 |
+| 0.3 | WinoGrande | 0.265 | 0.468 | 0.605 | 0.380 | 0.206 | 0.657 | 0.398 | **0.595** | 0.447 | 0.50 |
+| 0.4 | ARC-C | **0.182** | 0.290 | 0.387 | 0.260 | 0.126 | 0.532 | 0.333 | 0.496 | 0.326 | 2.77 |
+| 0.4 | ARC-E | 0.188 | **0.279** | 0.383 | 0.259 | 0.130 | 0.536 | 0.334 | 0.490 | 0.325 | 9.22 |
+| 0.4 | BoolQ | 0.203 | 0.271 | **0.515** | 0.260 | 0.140 | 0.536 | 0.335 | 0.478 | 0.342 | 0.58 |
+| 0.4 | HellaSwag | 0.189 | 0.288 | 0.424 | **0.261** | 0.120 | 0.534 | 0.335 | 0.495 | 0.331 | 25.11 |
+| 0.4 | OBQA | 0.187 | 0.297 | 0.401 | 0.262 | **0.120** | 0.530 | 0.333 | 0.506 | 0.329 | 3.01 |
+| 0.4 | PIQA | 0.192 | 0.285 | 0.390 | 0.262 | 0.126 | **0.551** | 0.336 | 0.504 | 0.331 | 2.16 |
+| 0.4 | SIQA | 0.195 | 0.287 | 0.392 | 0.263 | 0.126 | 0.538 | **0.342** | 0.498 | 0.330 | 5.18 |
+| 0.4 | WinoGrande | 0.199 | 0.283 | 0.444 | 0.261 | 0.118 | 0.539 | 0.342 | **0.505** | 0.336 | 0.53 |
+| 0.5 | ARC-C | **0.206** | 0.253 | 0.378 | 0.258 | 0.138 | 0.516 | 0.334 | 0.500 | 0.323 | 4.04 |
+| 0.5 | ARC-E | 0.212 | **0.248** | 0.378 | 0.259 | 0.128 | 0.524 | 0.335 | 0.503 | 0.323 | 9.49 |
+| 0.5 | BoolQ | 0.218 | 0.247 | **0.378** | 0.256 | 0.122 | 0.521 | 0.344 | 0.494 | 0.323 | 2.04 |
+| 0.5 | HellaSwag | 0.218 | 0.253 | 0.400 | **0.260** | 0.132 | 0.524 | 0.334 | 0.504 | 0.328 | 39.00 |
+| 0.5 | OBQA | 0.215 | 0.247 | 0.378 | 0.259 | **0.132** | 0.528 | 0.341 | 0.496 | 0.325 | 5.06 |
+| 0.5 | PIQA | 0.209 | 0.249 | 0.378 | 0.260 | 0.128 | **0.511** | 0.335 | 0.498 | 0.321 | 3.92 |
+| 0.5 | SIQA | 0.207 | 0.251 | 0.379 | 0.260 | 0.132 | 0.524 | **0.337** | 0.492 | 0.323 | 6.84 |
+| 0.5 | WinoGrande | 0.213 | 0.248 | 0.378 | 0.259 | 0.126 | 0.522 | 0.340 | **0.500** | 0.323 | 0.61 |
+| — | BF16 (original) | 0.504 | 0.803 | 0.850 | 0.522 | 0.298 | 0.752 | 0.501 | 0.663 | 0.612 | 0 |
