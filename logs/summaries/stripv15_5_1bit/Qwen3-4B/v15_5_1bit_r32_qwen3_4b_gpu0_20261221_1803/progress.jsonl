@@ -77612,3 +77612,6 @@
 {"event": "evaluate_task", "calibration_task": "obqa", "saving": 0.5, "evaluation_task": "arce", "time": "2026-12-25 12:23:31"}
 {"event": "evaluate_task", "calibration_task": "obqa", "saving": 0.5, "evaluation_task": "boolq", "time": "2026-12-25 12:31:58"}
 {"event": "evaluate_task", "calibration_task": "obqa", "saving": 0.5, "evaluation_task": "hellaswag", "time": "2026-12-25 12:45:31"}
+{"event": "evaluate_task", "calibration_task": "obqa", "saving": 0.5, "evaluation_task": "piqa", "time": "2026-12-25 14:16:17"}
+{"event": "evaluate_task", "calibration_task": "obqa", "saving": 0.5, "evaluation_task": "siqa", "time": "2026-12-25 14:20:24"}
+{"event": "evaluate_task", "calibration_task": "obqa", "saving": 0.5, "evaluation_task": "winogrande", "time": "2026-12-25 14:25:50"}

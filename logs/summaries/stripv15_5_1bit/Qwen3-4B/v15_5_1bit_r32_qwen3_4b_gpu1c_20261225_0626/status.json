@@ -32,5 +32,13 @@
     "options_done": 528,
     "options_total": 2208,
     "time": "2026-12-25 06:42:07"
-  }
+  },
+  "recoveries": [
+    {
+      "time": "20261225_142810",
+      "reason": null,
+      "change": "Resume V15.5 from committed current-student checkpoints with uniform layer counts and fresh importance measurements",
+      "source_fingerprint": "logs/summaries/stripv15_5_1bit/Qwen3-4B/v15_5_1bit_r32_qwen3_4b_gpu1c_20261225_0626/recoveries/20261225_142810/source_fingerprint.json"
+    }
+  ]
 }
